@@ -16,13 +16,13 @@ As always information about ./info_procedures.tcl just type
 
 
 
-### Some Procedures Explained
+### Procedures Explained
 
 * `set_octopus_color [--disable]`  
 **Explanation:** Enable/disable  colored outputs, e.g. red for ERROR, yellow for WARNING, green for INFO, etc.  
 **Default:** Colours are enabled by default  
 **Options:** 
-    * `--disable`: Disable colours in the output. Useful for redirection to files.
+    * `--disable`: Disable colours in the output. Useful for redirection to files.  
 **Examples:**  
 Disabling the colour output in output files/shells
     * `set_octopus_color --disable`
@@ -31,20 +31,20 @@ Disabling the colour output in output files/shells
 **Explanation:** A powerful procedure for displaying messages, and keeping track of displayed messages. In case of the debug, additional information can be included in the message such as:  
 `display_message debug "<#dl> Message"`  
 In this case the message will not be displayed unless the debug level is higher or equal with #dl number.  
-Besides the displaying of the message, it keeps track of the displayed messages. All such messages can be displayed with `summary_of_messages`.
+Besides the displaying of the message, it keeps track of the displayed messages. All such messages can be displayed with `summary_of_messages`.  
 **Options:**  
     * `<error|warning|info|tip|fixme|workaround|debug|none>`: Message type.
     * `"Message"`: The message which will be sent to standard out
 
-* `extract_check_options_data`
-**Explanation:** The main procedure for extracting command line options of other procedures/scripts and setting variables which can be used by the calling procedure/script. This procedure has no options, variables are passed using upvar methodology. It uses an array called var_array which is automatically set by add_option procedure. This array contains all the information required to extract the command line options. This procedure is analysed in the next paragraph
-**Options:** Not applicable
+* `extract_check_options_data`  
+**Explanation:** The main procedure for extracting command line options of other procedures/scripts and setting variables which can be used by the calling procedure/script. This procedure has no options, variables are passed using upvar methodology. It uses an array called var_array which is automatically set by add_option procedure. This array contains all the information required to extract the command line options. This procedure is analysed in the next paragraph.  
+**Options:** Not applicable  
 **Example:** See next paragraph
 
 * `summary_of_messages <error|warning|info|fixme|tip|debug|workaround>`  
-**Explanation:** At the end of any script it might be useful to have a summary of all messages. 
-**Options:** <error|warning|info|fixme|tip|debug|workaround>: What type of summary should list
-**Default:** 
+**Explanation:** At the end of any script it might be useful to have a summary of all messages.  
+**Options:** <error|warning|info|fixme|tip|debug|workaround>: What type of summary should list  
+**Default:**  
 
 * `abort_on`  
 **Explanation:** Aborts or suspend the execution of the script if a certain condition is met.  
