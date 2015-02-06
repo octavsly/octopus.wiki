@@ -1,12 +1,14 @@
 ## General Features
---help and --debug-level standard command line options available for all procedures and scripts.
+`--help` and `--debug-level` standard command line options available for all procedures and scripts and automatically added to any script or procedure.
 
 ## octopus.tcl 
 
-The octopus.tcl package contains useful procedures for:
+The octopus.tcl package provides:
 
-* Easier command line parsing and procedure option passing. Some examples:  
-` my_procedure --report-attribute boundary_opto --objects $objects`  
+* Easier **command line parsing** and **procedure options parsing**. Some examples:  
+    `my_procedure \
+--report-attribute boundary_opto \
+--objects $objects`
 `my_tcl.tcl --help`
 * Supports consistent reporting and handling through the scripts of
     * `error`
