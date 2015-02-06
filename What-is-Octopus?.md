@@ -1,12 +1,13 @@
-Octopus is a collection of TCL packages that should help the development of TCL scripts. It is the foundation for DieHardUS scripts.
+**Octopus is a collection of TCL packages** that should ease the development of TCL scripts and procedures.  
+It is the foundation for DieHardUS scripts.
 
-At the time of writing, octopus is composed of several packages being octopus, octopusRC, octopusDS and octopusNC.
+At the time of writing, octopus is only composed of several packages being octopus, octopusRC, octopusDS and octopusNC:
 
-* octopus
+* _octopus_  
     general procedures to deals with procedure argument passing, error handling, colors. More information at octopus.
-* octopusRC
+* _octopusRC_  
     RC related procedures. More information at octopusRC
-* octopusDS
+* _octopusDS_  
     DesignSync related procedures. More information at octopusDS
-* octopusNC
+* _octopusNC_  
     nccoex related procedure. More information at octopusNC
