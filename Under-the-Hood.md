@@ -170,10 +170,14 @@ Can report attributes of any valid RC objects in a column like fashion.
     * `>`: Redirection to a file
 
 * `define_dft_test_clocks --timing-modes <timing modes> --add-clocks <add clocks> --skip-clocks <skip clocks>`   
-**Explanation:** Defines DfT clocks based on the constraints from a timing mode (like scan capture mode).   **Options:**  
+**Explanation:** Defines DfT clocks based on the constraints from a timing mode (like scan capture mode). This procedure is useful for automatically applying the SDC clock constraints, ideally in scan-shift mode, as test clock constraints. It also supports removal of addition of certain clocks.   
+**Options:**  
     * `--timing-modes <timing modes>`: The timing mode(s) the clocks will be extracted from
     * `--add-clocks <add clocks>`: Add more clocks then the one specified in the constraint
     * `--skip-clocks <skip clocks>`: Skip the clocks specified in the constraints
+
+See all available options at octopusRC - Under the Hood.
+See the code at octopusRC.tcl@octopus repository
 
 * `set_attribute_recursive --attribute attribute true|false --objects <list of objects>`  
 **Explanation:**  	
@@ -185,14 +189,19 @@ This procedure applies recursively the specified attribute to the instances belo
 **Note:**  
 Not all options are fully implemented
 
-* `read_dft_abstract_model --ctl <ctl file(s)> --assume-connected-shift-enable --module <module> --boundary-opto`  
+* `read_dft_abstract_model --ctl <ctl file(s)> --assume-connected-shift-enable [--module <module>] --boundary-opto`  
 **Explanation:**   
-Reads CTL files and applies then to the module specified in the Environment keyword in CTL.  
+This procedure defines dft abstract models in the design. The only advantages of using this procedure instead of the native RC read_dft_abstract_model are:
+    * It works on modules instead of instances. It finds all instances of a module and defines an DfT abstract on all instances. If you have a special case where a DfT abstract must not be applied to all instances of a module, then this procedure is not for you
+    * It's able to read in several CTL files at once. The module associated with each CTL file is extracted from the CTL file itself.
+    * It switches off boundary optimization for all instances. can be overwritten by specifying the 
 **Options:**  
     * `--ctl <ctl file(s)>`: Specify the CTL file(s) to be read in. If --module option is used then only one file can be read in
     * `--assume-connected-shift-enable`: Specify this option if the shift enable is already connected for all CTL files read in.
     * `--module <module>`: Specify the module/library cell associated with the ctl file. If missing 'Environment' CTL keyword will be used instead.
-    * `--boundary-opto`: By default, boundary optimization is switched off for modules with CTL associated. By specifying this option you switch boundary optimization on
+    * `--boundary-opto`: By default, boundary optimization is switched off for modules with CTL associated. By specifying this option you switch boundary optimization on.     
+    * A `--module` module option can also be specified, which will be used instead of the one extracted from CTL file. If `--module` option is specified, a single CTL file can be specified, containing a single chain.
+
 
 * `advanced_recursive_grouping --group_children_of_instances <list of instance> --exclude_parents_of_instances <list of instance>`   
 **Explanation:**  	
@@ -202,28 +211,12 @@ This procedure is able to group all instances under a certain instance (--group_
     * `--exclude_parents_of_instances <list of instance>`: What instances, and parents of them to be excluded from grouping  
 **Examples:**  to be added
 
-A flow chart of the procedure is shown in the bicture below:   
-![https://github.com/octavsly/octopus/blob/master/tcl/pictures/export/rec_grouping.png].  
+A flow chart of the procedure is shown in the picture below:   
+![rec_grouping](https://github.com/octavsly/octopus/blob/master/tcl/pictures/export/rec_grouping.png) 
+
 The example is for grouping SW domains around a deep AO domain.
 
 A result of applying the procedure on a design is shown below  
-![https://github.com/octavsly/octopus/blob/master/tcl/pictures/export/rec_grouping_result.png].  
+!![rec_grouping_result](https://github.com/octavsly/octopus/blob/master/tcl/pictures/export/rec_grouping_result.png)  
 
  The light green border represents the new created instance called new_Inst_group_sw_domain_i
-
-
-* `read_dft_abstract_model`
-
-This procedure defines dft abstract models in the design. The only advantages of using this procedure instead of the native RC read_dft_abstract_model are:
-
-    It works on modules instead of instances. It finds all instances of a module and defines an DfT abstract on all instances. If you have a special case where a DfT abstract must not be applied to all instances of a module, then this procedure is not for you
-    It's able to read in several CTL files at once. The module associated with each CTL file is extracted from the CTL file itself.
-    It switches off boundary optimization for all instances. can be overwritten by specifying the --boundary-opto option.
-    A --module module option can also be specified, which will be used instead of the one extracted from CTL file. If --module option is specified, a single CTL file can be specified, containing a single chain.
-
-View subsection
-6.2.3. define_dft_test_clocks
-
-This procedure is useful for automatically applying the SDC clock constraints, ideally in scan-shift mode, as test clock constraints. It also supports removal of addition of certain clocks.
-See all available options at octopusRC - Under the Hood.
-See the code at octopusRC.tcl@octopus repository
