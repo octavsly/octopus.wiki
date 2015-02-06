@@ -1,1 +1,1 @@
-TCL users in general (octopus.tcl) and RC users in particular (octopusRC.tcl). Other packages will be developed when needed.
+TCL users in general (octopus.tcl) and RTL Compiler users in particular (octopusRC.tcl). Other packages will be developed when needed.
