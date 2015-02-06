@@ -116,15 +116,18 @@ Now, let's analyse the code:
 * `OCTOPUS_INSTALL_PATH` environmental variable is required to know the directory location of the octopus.tcl package. In fact it needs the location of the pkgIndex.tcl file.  
 * `package require octopus 0.1` is required to have access to all the octopus functions.  
 To have the command line parsing the user needs to call at least once the  
+
         ::octopus::add_option procedure like ::octopus::add_option "--type" --valid-values "diehard utel poptag"
 After `::octopus::extract_check_options_data` is executed, `type` variable will be set to diehard. It is just like typing `set type "diehard"` in TCL environment.  
-The complete list of options for ::octopus::add_option procedure are listed below:
+The complete list of options for `::octopus::add_option` procedure are listed below:
 
 
 **Usage:**  
-      ::octopus::add_option  --name <string> [--default <string>] [--type number|string|boolean] [--min <#>] [--max <string>] [--valid-values <string>...<string>] [--help-text <string>] [--no-colour] [--debug-level <#>] [--help]
+
+        ::octopus::add_option  --name <string> [--default <string>] [--type number|string|boolean] [--min <#>] [--max <string>] [--valid-values <string>...<string>] [--help-text <string>] [--no-colour] [--debug-level <#>] [--help]
 
 **Options:**  
+
         --name  <string>                    : The name of the option. It should start with -- or - , otherwise an error will be generated.
         --default  <string>                 : The default value of the option. If no default value is supplied, this option is mandatory when calling the procedure. Default value is <no default>.
         --type  number|string|boolean       : What types of arguments we expect for the command line option. Default value is string.
@@ -133,7 +136,8 @@ The complete list of options for ::octopus::add_option procedure are listed belo
         --valid-values  <string>...<string> : Allowed values for option.
         --help-text  <string>               : The help message explaining the option. Default value is 'No help available. Urge the developer to provide useful information.'
 
-**General Options:**
+**General Options:**  
+
         --no-colour                         : Turns off colourful output (not recommended). Default value is false.
         --debug-level  <#>                  : Displays more debug information during the run. Default value is the calling debug level. Default value is 0.
         --help                              : This help message. Default value is false.
