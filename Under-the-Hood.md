@@ -19,22 +19,23 @@ As always information about ./info_procedures.tcl just type
 ### Some Procedures Explained
 
 * `set_octopus_color [--disable]`  
-**Explanation:** Enable/disable  colored outputs, e.g. red for error, yellow for warning, etc.  
+**Explanation:** Enable/disable  colored outputs, e.g. red for ERROR, yellow for WARNING, green for INFO, etc.  
 **Default:** Colours are enabled by default  
 **Options:** 
     * `--disable`: Disable colours in the output. Useful for redirection to files.
+**Examples:**
+    * `set_octopus_color --disable`
 
 * `display_message`  
-**Explanation:** A powerful procedure for displaying messages, and keeping a list with displayed messages. Options:
-error|warning|info|tip|fixme|workaround|debug|none: What type of message to display
-<message>: the message that should be displayed.
+**Explanation:** A powerful procedure for displaying messages, and keeping track of displayed messages.  **Options:** 
+    * `<error|warning|info|tip|fixme|workaround|debug|none>`: What type of message to display
+    * `<message>`: the message that should be displayed.
 
-extract_check_options_data
-	
+* `extract_check_options_data`
+**Explanation:** The main procedure for extracting command line options of other procedures/scripts and setting variables which can be used by the calling procedure/script. This procedure has no options, variables are passed using upvar methodology. It uses an array called var_array which is autoamtically set by add_option procedure. This array contains all the information required to extract the command line options.
+**Options:** Not applicable
 
-Powerful procedure for extracting command line options of other procedures/scripts and setting variables which can be used by the calling procedure/script. For a complete explanation on how to use it see octopus - Under the Hood. This procedure has no options, variables are passed using upvar methodology. The var_array must be set in the calling procedure. This array should contain all the information required to extract the command line options.
-
-summary_of_messages
+* `summary_of_messages`
 	
 
 At the end of any script it might be useful to have a summary of all messages. Options:
