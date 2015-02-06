@@ -22,7 +22,7 @@ The octopus.tcl package contains useful procedures for:
 ## octopusRC.tcl
 
 The octopusRC.tcl package contains useful procedures specific for RTL Compiler:
-    * recursive grouping omitting specified instances
-    * generating fan in/out lists with all ports and/or nets from a certain pin
-    * report several attributes of many different projects
+* recursive grouping omitting specified instances
+* generating fan in/out lists with all ports and/or nets from a certain pin
+* report several attributes of many different projects
 
