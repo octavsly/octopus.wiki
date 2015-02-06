@@ -150,58 +150,47 @@ The example can also be executed with shortened options, although it is not reco
 
 Currently the octopusRC package exports the following procedures:
 
-**Documentation might not be in sync with the development**
+**Documentation might not be in sync with the development. All the options presented below are informative. The development version might have some options added or even removed.**
 
-All the options presented below are informative. The development version might have some options added or even removed.
-
-Exported Procedure
-	
-
-Explanation (most update explanation in the TCL file)
-
-advanced_recursive_grouping
-	
-
+* `advanced_recursive_grouping --group_children_of_instances <list of instance> --exclude_parents_of_instances <list of instance>`   
+**Explanation:**  	
 This procedure parse recursively the specified --group_children_of_instances and groups all instances at each level that does not match the parent of the instances specified with --exclude_parents_of_instances.
-Options:
---group_children_of_instances <list of instance>: Specify the list instances to group under
---exclude_parents_of_instances <list of instance>: What instances, and parents of them to be excluded from grouping
+**Options:**  
+    * `--group_children_of_instances <list of instance>`: Specify the list instances to group under
+    * `--exclude_parents_of_instances <list of instance>`: What instances, and parents of them to be excluded from grouping  
+**Examples:**  to be added
 
-fan_hierarchical
-	
+* `fan_hierarchical [--max_depth <nr> --pin <objects> --fan in|out [--vname] --include_nets`  
+**Explanation:**  
+Returns a list with all pins at all hierarchical levels from the specified port(s) tracing fanin/fanout.   **Options:**   
+    * `--max_depth <nr>`: Same as -max_depth in cadence RC fanin/fanout options. <nr> should be 1, since no bigger numbers are implemented
+    * `--pin <objects>`: From which port the trace should start
+    * `--fan in|out`: What type of fan. Allowed values in or out
+    * `--vname`: returns a list in vname format
+    * `--include_nets`: Include the nets in the returned list
 
-Returns a list with all pins at all hierarchical levels from the specified port(s) tracing fanin/fanout. Options:
---max_depth <nr>: Same as -max_depth in cadence RC fanin/fanout options. <nr> should be 1, since no bigger numbers are implemented
---pin <objects>: From which port the trace should start
---fan in|out: What type of fan. Allowed values in or out
---vname: returns a list in vname format
---include_nets: Include the nets in the returned list
+* `report_attributes --objects <list of objects> --attributes <list of attributes> [> out_file]`  
+**Explanation:**  
+Can report attributes of any valid RC objects in a column like fashion.  
+**Options:**  
+    * `--objects <list of objects>`: List of objects for which the attributes will be reported
+    * `--attributes <list of attributes>`: List of attributes. If attributes are not valid an empty string will be return
+    * `>`: Redirection to a file
 
-report_attributes
-	
+* `define_dft_test_clocks --timing-modes <timing modes> --add-clocks <add clocks> --skip-clocks <skip clocks>`   
+**Explanation:** Defines DfT clocks based on the constraints from a timing mode (like scan capture mode).   **Options:**  
+    * `--timing-modes <timing modes>`: The timing mode(s) the clocks will be extracted from
+    * `--add-clocks <add clocks>`: Add more clocks then the one specified in the constraint
+    * `--skip-clocks <skip clocks>`: Skip the clocks specified in the constraints
 
-Can report attributes of any valid RC objects in a column like fashion. Options:
---objects <list of objects>: List of objects for which the attributes will be reported
---attributes <list of attributes>: List of attributes. If attributes are not valid an empty string will be return
->: Redirection to a file
-
-define_dft_test_clocks
-	
-
-Defines DfT clocks based on the constraints from a timing mode (like scan capture mode). Options:
---timing-modes <timing modes>: The timing mode(s) the clocks will be extracted from
---add-clocks <add clocks>: Add more clocks then the one specified in the constraint
---skip-clocks <skip clocks>: Skip the clocks specified in the constraints
-
-set_attribute_recursive
-	
-
-This procedure applies recursively the specified attribute to the instances below or above the specified object
-Options:
---attribute attribute true|false: Attribute name to be applied
---objects <list of objects>: List of objects to apply the attribute to. Can be instances/modules/pins/etc. Not all are implemented.
---direction up|down|both: Recursion should be done higher/lower/both direction
-Note:
+* `set_attribute_recursive --attribute attribute true|false --objects <list of objects>`  
+**Explanation:**  	
+This procedure applies recursively the specified attribute to the instances below or above the specified object.   
+**Options:**   
+    * `--attribute attribute true|false`: Attribute name to be applied
+    * `--objects <list of objects>`: List of objects to apply the attribute to. Can be instances/modules/pins/etc. Not all are implemented.
+    * `--direction up|down|both`: Recursion should be done higher/lower/both direction   
+**Note:**  
 Not all options are fully implemented
 
 read_dft_abstract_model
