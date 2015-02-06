@@ -202,20 +202,17 @@ This procedure is able to group all instances under a certain instance (--group_
     * `--exclude_parents_of_instances <list of instance>`: What instances, and parents of them to be excluded from grouping  
 **Examples:**  to be added
 
-A flow chart of the procedure is shown in Figure #Recursive Grouping Flow Chart. The example is for grouping SW domains around a deep AO domain.
-Recursive Grouping Flow Chart
+A flow chart of the procedure is shown in the bicture below:   
+![https://github.com/octavsly/octopus/blob/master/tcl/pictures/export/rec_grouping.png].  
+The example is for grouping SW domains around a deep AO domain.
 
-A grouping example is shown in #Recursive Grouping Example. The light green border represents the new created instance called new_Inst_group_sw_domain_i
-Recursive Grouping Example
+A result of applying the procedure on a design is shown below  
+![https://github.com/octavsly/octopus/blob/master/tcl/pictures/export/rec_grouping_result.png].  
 
-View subsection
-Unable to render {include} The included page could not be found.
-View subsection
-Unable to render {include} The included page could not be found.
-View subsection
-Unable to render {include} The included page could not be found.
-View subsection
-6.2.2. read_dft_abstract_model
+ The light green border represents the new created instance called new_Inst_group_sw_domain_i
+
+
+* `read_dft_abstract_model`
 
 This procedure defines dft abstract models in the design. The only advantages of using this procedure instead of the native RC read_dft_abstract_model are:
 
