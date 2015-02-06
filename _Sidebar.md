@@ -1,4 +1,4 @@
-[[What is Octopus?]]  https://github.com/octavsly/octopus/wiki/_Sidebar/_edit#
+[[What is Octopus?]]  
 [[Audience]]  
 [[Features]]  
 [[Installation]]  
