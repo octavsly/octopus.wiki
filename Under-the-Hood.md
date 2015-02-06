@@ -37,8 +37,9 @@ Besides the displaying of the message, it keeps track of the displayed messages.
     * `"Message"`: The message which will be sent to standard out
 
 * `extract_check_options_data`
-**Explanation:** The main procedure for extracting command line options of other procedures/scripts and setting variables which can be used by the calling procedure/script. This procedure has no options, variables are passed using upvar methodology. It uses an array called var_array which is autoamtically set by add_option procedure. This array contains all the information required to extract the command line options.
+**Explanation:** The main procedure for extracting command line options of other procedures/scripts and setting variables which can be used by the calling procedure/script. This procedure has no options, variables are passed using upvar methodology. It uses an array called var_array which is automatically set by add_option procedure. This array contains all the information required to extract the command line options. This procedure is analysed in the next paragraph
 **Options:** Not applicable
+**Example:** See next paragraph
 
 * `summary_of_messages <error|warning|info|fixme|tip|debug|workaround>`  
 **Explanation:** At the end of any script it might be useful to have a summary of all messages. 
@@ -58,72 +59,72 @@ Besides the displaying of the message, it keeps track of the displayed messages.
 * **More procedures**
 `joe@moon ./info_procedures.tcl --package octopus --print help`
 
-6.1.3. extract_check_options_data
+### extract_check_options_data
 
-Powerful procedure for extracting command line options of other procedures/scripts. Below is an extensive example on how to use it. It shows how to use it in a script but the same can be used with a procedure.
-example.tcl
+This is a powerful procedure for extracting command line options of other procedures/scripts. Below is an extensive example on how to use it. It shows how to use it in a script but exactly the same format can be used with a procedure.
 
-#!/bin/sh
-# the next line restarts using -*-Tcl-*-sh \
-exec stclc -- "$0" ${1+"$@"}
+    #!/bin/sh
+    # the next line restarts using -*-Tcl-*-sh \
+    exec stclc -- "$0" ${1+"$@"}
 
-if { [info exists env(OCTOPUS_INSTALL_PATH) ] } {
-        lappend auto_path $env(OCTOPUS_INSTALL_PATH)
-} else {
-        puts "ERROR: Please set environmental variable OCTOPUS_INSTALL_PATH to point to the location of octopus.tcl file"
-        exit 1
-}
+    if { [info exists env(OCTOPUS_INSTALL_PATH) ] } {
+            lappend auto_path $env(OCTOPUS_INSTALL_PATH)
+    } else {
+            puts "ERROR: Please set environmental variable OCTOPUS_INSTALL_PATH to point to the location of octopus.tcl file"
+            exit 1
+    }
 
-package require octopus 0.1
+    package require octopus 0.1
 
-...
+    ...
 
-################################################################################
-# BEGIN command line options/arguments parsing
+    ################################################################################
+    # BEGIN command line options/arguments parsing
 
-::octopus::add_option "--type"                                                      --valid-values "diehard utel poptag"
-::octopus::add_option "--listfile"                
-::octopus::add_option "--temposync"               --default "false" 
-::octopus::add_option "--corrupt-files"           --default "false" 
-::octopus::add_option "--dump-expanded-file-list" --default "false" --type "boolean"
-::octopus::add_option "--project-dir"             --default "false" 
-::octopus::add_option "--no-email"                --default "false" --type "boolean"
+    ::octopus::add_option "--type"                                                      --valid-values "diehard utel poptag"
+    ::octopus::add_option "--listfile"                
+    ::octopus::add_option "--temposync"               --default "false" 
+    ::octopus::add_option "--corrupt-files"           --default "false" 
+    ::octopus::add_option "--dump-expanded-file-list" --default "false" --type "boolean"
+    ::octopus::add_option "--project-dir"             --default "false" 
+    ::octopus::add_option "--no-email"                --default "false" --type "boolean"
 
-::octopus::extract_check_options_data
+    ::octopus::extract_check_options_data
 
-# END command line options/arguments parsing
-################################################################################
+    # END command line options/arguments parsing
+    ################################################################################
 
-puts $type
-puts $listfile
-puts $temposync
-puts $corrupt-files
-puts $dump-expanded-file-list
-puts $project-dir
-puts ${no-email}
+    puts $type
+    puts $listfile
+    puts $temposync
+    puts $corrupt-files
+    puts $dump-expanded-file-list
+    puts $project-dir
+    puts ${no-email}
 
 The code above can be executed as follows:
-running
 
-joe@moon> ./example.tcl --type diehard --listfile ci_items.txt --project-dir $PROJECT_HOME --temposync "bla bla bla"
+    joe@moon> ./example.tcl --type diehard --listfile ci_items.txt --project-dir $PROJECT_HOME --temposync "bla bla bla"
 
-In the #running example above:
+In the example above:
 
-    --type, --listfile, --project-dir and --temposync are command line options.
-    diehard, ci_items.txt, $PROJECT_HOME and "bla bla bla" are considered command line argument belonging to the subsequent options.
+    `--type`, `--listfile`, --`project-dir` and `--temposync` are command line options.
+    `diehard`, `ci_items.txt`, `$PROJECT_HOME` and `"bla bla bla"` are considered command line argument belonging to the subsequent options.
 
 Now, let's analyze the code:
 
-    The first exec ... restarts the script using the TCL interpreter, in this case this is stclc which is available after installing temposync. Very well it can be just tclsh.
-    OCTOPUS_INSTALL_PATH environmental variable is required to know the directory location of the octopus.tcl package. In fact it needs the location of the pkgIndex.tcl file.
-    package require octopus 0.1 is required to have access to all the octopus functions
-    To have the command line parsing the user needs to call at least once the ::octopus::add_option procedure like ::octopus::add_option "--type" --valid-values "diehard utel poptag". After ::octopus::extract_check_options_data is executed, type variable will be set to diehard. It is just like typing set type "diehard" in TCL environment.
-    The complete list of options for ::octopus::add_option procedure are listed below:
+* The first `exec` ... restarts the script using the TCL interpreter, in this case this is stclc which is available after installing temposync. Very well it can be just tclsh.  
+* `OCTOPUS_INSTALL_PATH` environmental variable is required to know the directory location of the octopus.tcl package. In fact it needs the location of the pkgIndex.tcl file.  
+* `package require octopus 0.1` is required to have access to all the octopus functions.  
+To have the command line parsing the user needs to call at least once the
+        ::octopus::add_option procedure like ::octopus::add_option "--type" --valid-values "diehard utel poptag"
+After `::octopus::extract_check_options_data` is executed, type variable will be set to diehard. It is just like typing `set type "diehard"` in TCL environment.  
+The complete list of options for ::octopus::add_option procedure are listed below:
 
-    Usage:
+**Usage:**
       ::octopus::add_option  --name <string> [--default <string>] [--type number|string|boolean] [--min <#>] [--max <string>] [--valid-values <string>...<string>] [--help-text <string>] [--no-colour] [--debug-level <#>] [--help]
 
-    Options:
+**Options:**
         --name  <string>                    : The name of the option. It should start with -- or - , otherwise an error will be generated.
         --default  <string>                 : The default value of the option. If no default value is supplied, this option is mandatory when calling the procedure. Default value is <no default>.
         --type  number|string|boolean       : What types of arguments we expect for the command line option. Default value is string.
@@ -132,31 +133,20 @@ Now, let's analyze the code:
         --valid-values  <string>...<string> : Allowed values for option.
         --help-text  <string>               : The help message explaining the option. Default value is 'No help available. Urge the developer to provide useful information.'
 
-    General Options:
+**General Options:**
         --no-colour                         : Turns off colourful output (not recommended). Default value is false.
         --debug-level  <#>                  : Displays more debug information during the run. Default value is the calling debug level. Default value is 0.
         --help                              : This help message. Default value is false.
 
-The #running example can also be executed with shortened options, although it is not recommended:
-running short
+The example can also be executed with shortened options, although it is not recommended:
 
-joe@moon> ./example.tcl --ty diehard --l ci_items.txt --p $PROJECT_HOME --te "bla bla bla"
+    joe@moon> ./example.tcl --ty diehard --l ci_items.txt --p $PROJECT_HOME --te "bla bla bla"
 
-View subsection
-6.1.4. summary_of_messages
-
-Usage:
-
-summary_of_messages <message type>
-
-Message type can be any of error, warning, info, tip, fixme, workaround, debug.
-View subsection
-6.2. octopusRC
+## octopusRC
 
 Currently the octopusRC package exports the following procedures:
 
-Documentation might not be in sync with the development
-Icon
+**Documentation might not be in sync with the development**
 
 All the options presented below are informative. The development version might have some options added or even removed.
 
