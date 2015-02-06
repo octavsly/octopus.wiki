@@ -51,17 +51,17 @@ Besides the displaying of the message, it keeps track of the displayed messages.
 **Options:**  
     * `<error|warning|info|fixme|tip|workaround|debug>`: On what type of message to abort
     * `--message`: to display also the culprit message(s) when aborting
-    * `--help`: to display the help of the aborted procedure
+    * `--help`: to display the help of the aborted procedure  
 **Examples:**  
     `abort_on warning --message --help`
 
 
-* **More procedures**
+* **More procedures**  
 `joe@moon ./info_procedures.tcl --package octopus --print help`
 
 ### extract_check_options_data
 
-This is a powerful procedure for extracting command line options of other procedures/scripts. Below is an extensive example on how to use it. It shows how to use it in a script but exactly the same format can be used with a procedure.
+This is a powerful procedure for extracting command line options of other procedures/scripts. Below is an extensive example on how to use it. It is about a script but exactly the same format can be used with a procedure.
 
     #!/bin/sh
     # the next line restarts using -*-Tcl-*-sh \
@@ -106,25 +106,25 @@ The code above can be executed as follows:
 
     joe@moon> ./example.tcl --type diehard --listfile ci_items.txt --project-dir $PROJECT_HOME --temposync "bla bla bla"
 
-In the example above:
+In the example above:  
+`--type`, `--listfile`, --`project-dir` and `--temposync` are command line options.  
+`diehard`, `ci_items.txt`, `$PROJECT_HOME` and `"bla bla bla"` are considered command line argument belonging to the subsequent options.
 
-    `--type`, `--listfile`, --`project-dir` and `--temposync` are command line options.
-    `diehard`, `ci_items.txt`, `$PROJECT_HOME` and `"bla bla bla"` are considered command line argument belonging to the subsequent options.
-
-Now, let's analyze the code:
+Now, let's analyse the code:
 
 * The first `exec` ... restarts the script using the TCL interpreter, in this case this is stclc which is available after installing temposync. Very well it can be just tclsh.  
 * `OCTOPUS_INSTALL_PATH` environmental variable is required to know the directory location of the octopus.tcl package. In fact it needs the location of the pkgIndex.tcl file.  
 * `package require octopus 0.1` is required to have access to all the octopus functions.  
-To have the command line parsing the user needs to call at least once the
+To have the command line parsing the user needs to call at least once the  
         ::octopus::add_option procedure like ::octopus::add_option "--type" --valid-values "diehard utel poptag"
-After `::octopus::extract_check_options_data` is executed, type variable will be set to diehard. It is just like typing `set type "diehard"` in TCL environment.  
+After `::octopus::extract_check_options_data` is executed, `type` variable will be set to diehard. It is just like typing `set type "diehard"` in TCL environment.  
 The complete list of options for ::octopus::add_option procedure are listed below:
 
-**Usage:**
+
+**Usage:**  
       ::octopus::add_option  --name <string> [--default <string>] [--type number|string|boolean] [--min <#>] [--max <string>] [--valid-values <string>...<string>] [--help-text <string>] [--no-colour] [--debug-level <#>] [--help]
 
-**Options:**
+**Options:**  
         --name  <string>                    : The name of the option. It should start with -- or - , otherwise an error will be generated.
         --default  <string>                 : The default value of the option. If no default value is supplied, this option is mandatory when calling the procedure. Default value is <no default>.
         --type  number|string|boolean       : What types of arguments we expect for the command line option. Default value is string.
