@@ -23,63 +23,41 @@ As always information about ./info_procedures.tcl just type
 **Default:** Colours are enabled by default  
 **Options:** 
     * `--disable`: Disable colours in the output. Useful for redirection to files.
-**Examples:**
+**Examples:**  
+Disabling the colour output in output files/shells
     * `set_octopus_color --disable`
 
-* `display_message`  
-**Explanation:** A powerful procedure for displaying messages, and keeping track of displayed messages.  **Options:** 
-    * `<error|warning|info|tip|fixme|workaround|debug|none>`: What type of message to display
-    * `<message>`: the message that should be displayed.
+* `display_message <error|warning|info|tip|fixme|workaround|debug|none> "Message"`  
+**Explanation:** A powerful procedure for displaying messages, and keeping track of displayed messages. In case of the debug, additional information can be included in the message such as:  
+`display_message debug "<#dl> Message"`  
+In this case the message will not be displayed unless the debug level is higher or equal with #dl number.  
+Besides the displaying of the message, it keeps track of the displayed messages. All such messages can be displayed with `summary_of_messages`.
+**Options:**  
+    * `<error|warning|info|tip|fixme|workaround|debug|none>`: Message type.
+    * `"Message"`: The message which will be sent to standard out
 
 * `extract_check_options_data`
 **Explanation:** The main procedure for extracting command line options of other procedures/scripts and setting variables which can be used by the calling procedure/script. This procedure has no options, variables are passed using upvar methodology. It uses an array called var_array which is autoamtically set by add_option procedure. This array contains all the information required to extract the command line options.
 **Options:** Not applicable
 
-* `summary_of_messages`
-	
+* `summary_of_messages <error|warning|info|fixme|tip|debug|workaround>`  
+**Explanation:** At the end of any script it might be useful to have a summary of all messages. 
+**Options:** <error|warning|info|fixme|tip|debug|workaround>: What type of summary should list
+**Default:** 
 
-At the end of any script it might be useful to have a summary of all messages. Options:
-error|warning|info|fixme|tip|debug|workaround: What type of summary should list
-
-abort_on
-	
-
-Aborts the execution of the script if a certain condition is met. Options:
-error|warning|info|fixme|tip|workaround|debug: On what type of message to abort
---message: to display also the culprit message(s) when aborting
---help: to display the help of the aborted procedure
-
-<more procedures>
-	
-
-joe@moon ./info_procedures.tcl --package octopus --print help
-
-View subsection
-6.1.1. set_octopus_color
-
-By default all the displayed messages are colorful, red for ERROR's, yellow for WARNING's, green for INFO's, etc. To disable it just add to any script:
-
-set_octopus_color --disable
-
-View subsection
-6.1.2. display_message
-
-Procedure display_message is used to print information on the screen and to keep track of what the messages being displayed. Procedure can be used as follow:
-
-display_message <message type> "Message"
-
-Message type can be of the following types: error, warning, info, tip, fixme, workaround, debug.
+* `abort_on`  
+**Explanation:** Aborts or suspend the execution of the script if a certain condition is met.  
+**Options:**  
+    * `<error|warning|info|fixme|tip|workaround|debug>`: On what type of message to abort
+    * `--message`: to display also the culprit message(s) when aborting
+    * `--help`: to display the help of the aborted procedure
+**Examples:**  
+    `abort_on warning --message --help`
 
 
-In case of the debug, additional information can be included in the message such as:
+* **More procedures**
+`joe@moon ./info_procedures.tcl --package octopus --print help`
 
-display_message debug "<#> Message"
-
-# is a number and will indicate form what level number the Message will be displayed.
-
-
-Besides the displaying of the message, octopus package keeps track of the displayed messages. They can be displayed with summary_of_messages.
-View subsection
 6.1.3. extract_check_options_data
 
 Powerful procedure for extracting command line options of other procedures/scripts. Below is an extensive example on how to use it. It shows how to use it in a script but the same can be used with a procedure.
