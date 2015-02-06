@@ -36,11 +36,6 @@ Besides the displaying of the message, it keeps track of the displayed messages.
     * `<error|warning|info|tip|fixme|workaround|debug|none>`: Message type.
     * `"Message"`: The message which will be sent to standard out
 
-* `extract_check_options_data`  
-**Explanation:** The main procedure for extracting command line options of other procedures/scripts and setting variables which can be used by the calling procedure/script. This procedure has no options, variables are passed using upvar methodology. It uses an array called var_array which is automatically set by add_option procedure. This array contains all the information required to extract the command line options. This procedure is analysed in the next paragraph.  
-**Options:** Not applicable  
-**Example:** See next paragraph
-
 * `summary_of_messages <error|warning|info|fixme|tip|debug|workaround>`  
 **Explanation:** At the end of any script it might be useful to have a summary of all messages.  
 **Options:** <error|warning|info|fixme|tip|debug|workaround>: What type of summary should list  
@@ -58,6 +53,11 @@ Besides the displaying of the message, it keeps track of the displayed messages.
 
 * **More procedures**  
 `joe@moon ./info_procedures.tcl --package octopus --print help`
+
+* `extract_check_options_data`  
+**Explanation:** The main procedure for extracting command line options of other procedures/scripts and setting variables which can be used by the calling procedure/script. This procedure has no options, variables are passed using upvar methodology. It uses an array called var_array which is automatically set by add_option procedure. This array contains all the information required to extract the command line options. This procedure is analysed in the next paragraph.  
+**Options:** Not applicable  
+**Example:** See next paragraph
 
 ### extract_check_options_data
 
@@ -152,14 +152,6 @@ Currently the octopusRC package exports the following procedures:
 
 **Documentation might not be in sync with the development. All the options presented below are informative. The development version might have some options added or even removed.**
 
-* `advanced_recursive_grouping --group_children_of_instances <list of instance> --exclude_parents_of_instances <list of instance>`   
-**Explanation:**  	
-This procedure parse recursively the specified --group_children_of_instances and groups all instances at each level that does not match the parent of the instances specified with --exclude_parents_of_instances.
-**Options:**  
-    * `--group_children_of_instances <list of instance>`: Specify the list instances to group under
-    * `--exclude_parents_of_instances <list of instance>`: What instances, and parents of them to be excluded from grouping  
-**Examples:**  to be added
-
 * `fan_hierarchical [--max_depth <nr> --pin <objects> --fan in|out [--vname] --include_nets`  
 **Explanation:**  
 Returns a list with all pins at all hierarchical levels from the specified port(s) tracing fanin/fanout.   **Options:**   
@@ -193,19 +185,22 @@ This procedure applies recursively the specified attribute to the instances belo
 **Note:**  
 Not all options are fully implemented
 
-read_dft_abstract_model
-	
+* `read_dft_abstract_model --ctl <ctl file(s)> --assume-connected-shift-enable --module <module> --boundary-opto`  
+**Explanation:**   
+Reads CTL files and applies then to the module specified in the Environment keyword in CTL.  
+**Options:**  
+    * `--ctl <ctl file(s)>`: Specify the CTL file(s) to be read in. If --module option is used then only one file can be read in
+    * `--assume-connected-shift-enable`: Specify this option if the shift enable is already connected for all CTL files read in.
+    * `--module <module>`: Specify the module/library cell associated with the ctl file. If missing 'Environment' CTL keyword will be used instead.
+    * `--boundary-opto`: By default, boundary optimization is switched off for modules with CTL associated. By specifying this option you switch boundary optimization on
 
-Reads CTL files and applies then to the module specified in the Environment keyword in CTL
-Options:
---ctl <ctl file(s)>: Specify the CTL file(s) to be read in. If --module option is used then only one file can be read in
---assume-connected-shift-enable: Specify this option if the shift enable is already connected for all CTL files read in.
---module <module>: Specify the module/library cell associated with the ctl file. If missing 'Environment' CTL keyword will be used instead.
---boundary-opto: By default, boundary optimization is switched off for modules with CTL associated. By specifying this option you switch boundary optimization on
-View subsection
-6.2.1. advanced_recursive_grouping
-
+* `advanced_recursive_grouping --group_children_of_instances <list of instance> --exclude_parents_of_instances <list of instance>`   
+**Explanation:**  	
 This procedure is able to group all instances under a certain instance (--group_children_of_instances), having the possibility to exclude hand picked instances and their parents (--exclude_parents_of_instances)
+**Options:**  
+    * `--group_children_of_instances <list of instance>`: Specify the list instances to group under
+    * `--exclude_parents_of_instances <list of instance>`: What instances, and parents of them to be excluded from grouping  
+**Examples:**  to be added
 
 A flow chart of the procedure is shown in Figure #Recursive Grouping Flow Chart. The example is for grouping SW domains around a deep AO domain.
 Recursive Grouping Flow Chart
