@@ -6,6 +6,5 @@
 [[Installation]]  
 [[Quick Start]]  
 [[Under the Hood]]  
-[[Contact]]  
 [[Contribute]]  
 [[Presentations about Octopus]]  
